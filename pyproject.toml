@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-askcrawl"
+version = "0.1.0"
+description = "LangChain tool and document loader for AskCrawl: ask ChatGPT, Perplexity, Google AI Overviews, Gemini, Doubao (豆包) and more on their real websites and apps, and get the answers, sources and search queries."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "AskCrawl", email = "support@askcrawl.com" }]
+keywords = ["langchain", "langgraph", "askcrawl", "ai answers api", "chatgpt", "perplexity", "google ai overview", "gemini", "doubao", "ai search", "ai visibility", "geo", "generative engine optimization", "citations", "brand monitoring", "document loader", "agent tool", "豆包", "AI 可见度", "GEO 监测"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries",
+  "Typing :: Typed",
+]
+dependencies = ["askcrawl>=0.4.0,<0.5", "langchain-core>=1.0,<2"]
+
+[project.urls]
+Homepage = "https://www.askcrawl.com"
+Documentation = "https://github.com/askcrawlhq/langchain-askcrawl#readme"
+"API docs" = "https://www.askcrawl.com/docs/"
+Repository = "https://github.com/askcrawlhq/langchain-askcrawl"
+Issues = "https://github.com/askcrawlhq/langchain-askcrawl/issues"
+Pricing = "https://www.askcrawl.com/pricing/"
+
+[dependency-groups]
+test = ["langchain>=1.0,<2", "langchain-tests==1.2.0"]
+lint = ["mypy>=1.10", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_askcrawl"]
+
+[tool.hatch.build.targets.sdist]
+include = ["langchain_askcrawl", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 150
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
