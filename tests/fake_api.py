@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
-KEY = "ac_test-key-that-must-not-leak"
+KEY = "ac_test-must-not-leak"
 PRICES = {"chatgpt.web": "0.0018", "google.ai_overview": "0.0016", "perplexity.web": "0.0032", "wechat.ai_search": "0.2113"}
 FREE = ("failed", "pending")
 
