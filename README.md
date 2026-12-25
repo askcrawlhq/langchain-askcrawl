@@ -1,6 +1,6 @@
 # langchain-askcrawl
 
-`langchain-askcrawl` lets LangChain and LangGraph apps ask real AI platforms a question and get back what their users see. It connects to [AskCrawl](https://www.askcrawl.com), a hosted API that asks your questions on the websites of ChatGPT, Perplexity, Gemini, Google AI Overviews and Google AI Mode, and on the websites and mobile apps of Doubao (豆包), DeepSeek, Qwen (千问) and more, 46 surfaces in all. You get the answer text, its sources, each marked as used or only found where the platform shows the difference, and the searches the AI ran. You pay per answer, from $0.0013, with no monthly fee. Answers that could not be collected are free.
+`langchain-askcrawl` lets LangChain and LangGraph apps ask real AI platforms a question and get back what their users see. It connects to [AskCrawl](https://www.askcrawl.com), a hosted API that asks your questions on the websites of ChatGPT, Perplexity, Gemini, Google AI Overviews and Google AI Mode, and on the websites and mobile apps of Doubao (豆包), DeepSeek, Qwen (千问) and more, 46 surfaces in all. You get the answer text, its sources (`cited: true` vs `false` on 28 surfaces), the searches the AI ran (23 surfaces), product cards (11 surfaces), optional full-page screenshots (23 surfaces, 21 with conditional `screenshot_if_mentioned`), platform share links (19 surfaces) and 12-month raw SHA-256 evidence, with 31-province and up to 241-country targeting. You pay per answer, from $0.0013, with no monthly fee. Answers that could not be collected are free. Built on the official [`askcrawl`](https://pypi.org/project/askcrawl/) Python client ([MCP package: `askcrawl-mcp`](https://pypi.org/project/askcrawl-mcp/)).
 
 | Class | Use it to |
 |---|---|
@@ -205,7 +205,7 @@ For reports, scheduled runs and recommendations, use the [`askcrawl`](https://py
 
 ## 中文说明
 
-`langchain-askcrawl` 让 LangChain、LangGraph 程序直接问真实的 AI 平台，拿回用户看到的回答。它接的是 [AskCrawl](https://www.askcrawl.com/zh/)：在豆包、千问、文心、百度 AI 搜索、ChatGPT、Perplexity、Gemini、Google AI 概览等 46 个入口提问，返回正文、引用来源和 AI 搜过的词。按条付费，没有月费，没采到不收费。
+`langchain-askcrawl` 让 LangChain、LangGraph 程序直接问真实的 AI 平台，拿回用户看到的回答。它接的是 [AskCrawl](https://www.askcrawl.com/zh/)（底层依赖官方 Python 包 [`askcrawl`](https://pypi.org/project/askcrawl/)）：在豆包、DeepSeek、元宝、千问、Kimi、文心、百度 AI 搜索、ChatGPT、Perplexity、Gemini、Google AI 概览等 46 个入口提问，返回正文、引用来源（28 个入口区分用进回答与只搜到）、AI 搜过的词、商品卡，23 个入口可附整屏截图（21 个支持提到品牌才截），19 个入口带平台官方分享链接，并支持国内 31 省与海外最高 241 国出口。按条付费，没有月费，没采到不收费。
 
 - `AskCrawlAnswer`：给 agent 用的工具，一次问一个平台一个问题。每题默认最多花 $0.05，`budget` 可以给整个工具封顶。
 - `AskCrawlLoader`：一批问题 × 平台 × 次数，每条回答一个 `Document`。没采到的也在，`status` 是 `failed`，不会悄悄少一条。
